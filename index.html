@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Junior Software Developer | Takudzwanaishe Wilson Mafuriranwa</title>
+    <style>
+         :root {
+            --bg: #0b1220;
+            --bg-soft: #111a2e;
+            --card: rgba(16, 26, 46, 0.72);
+            --line: rgba(136, 168, 255, 0.25);
+            --text: #e9f1ff;
+            --muted: #a8b7d9;
+            --accent: #00d4ff;
+            --accent-2: #ff8f3f;
+            --accent-3: #33f0a8;
+            --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+            --radius: 18px;
+            --max-width: 1100px;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html,
+        body {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at 20% 10%, rgba(51, 240, 168, 0.14), transparent 40%), radial-gradient(circle at 80% 20%, rgba(0, 212, 255, 0.2), transparent 36%), radial-gradient(circle at 50% 80%, rgba(255, 143, 63, 0.12), transparent 38%), linear-gradient(140deg, #070d18 0%, #0b1220 48%, #111a2e 100%);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.06) 0.6px, transparent 0.6px);
+            background-size: 3px 3px;
+            opacity: 0.22;
+            animation: grainShift 8s steps(10) infinite;
+        }
+        
+        @keyframes grainShift {
+            0% {
+                transform: translate(0, 0);
+            }
+            25% {
+                transform: translate(1%, 1%);
+            }
+            50% {
+                transform: translate(-1%, 0.5%);
+            }
+            75% {
+                transform: translate(0.5%, -1%);
+            }
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+        
+        .orb {
+            position: fixed;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            filter: blur(35px);
+            opacity: 0.38;
+            pointer-events: none;
+            z-index: -1;
+            mix-blend-mode: screen;
+        }
+        
+        .orb.one {
+            background: var(--accent);
+            top: 8vh;
+            left: -80px;
+            animation: floatA 12s ease-in-out infinite;
+        }
+        
+        .orb.two {
+            background: var(--accent-2);
+            right: -100px;
+            top: 40vh;
+            animation: floatB 15s ease-in-out infinite;
+        }
+        
+        .orb.three {
+            background: var(--accent-3);
+            left: 42vw;
+            bottom: -100px;
+            animation: floatC 16s ease-in-out infinite;
+        }
+        
+        @keyframes floatA {
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(35px, 45px);
+            }
+        }
+        
+        @keyframes floatB {
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(-45px, 20px);
+            }
+        }
+        
+        @keyframes floatC {
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(-20px, -45px);
+            }
+        }
+        
+        .container {
+            width: min(var(--max-width), 92vw);
+            margin: 0 auto;
+        }
+        
+        img,
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(10px);
+            background: rgba(5, 11, 22, 0.55);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.85rem 0;
+            gap: 0.85rem;
+        }
+        
+        .brand {
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #e8f8ff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            line-height: 1.25;
+            max-width: min(74vw, 580px);
+            overflow-wrap: anywhere;
+        }
+        
+        .brand span {
+            color: var(--accent);
+        }
+        
+        .menu-dropdown {
+            position: relative;
+        }
+        
+        .menu-toggle {
+            border: 1px solid rgba(122, 174, 255, 0.42);
+            background: radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.32), rgba(51, 240, 168, 0.14) 52%, rgba(9, 18, 35, 0.88) 100%);
+            border-radius: 999px;
+            width: 50px;
+            height: 50px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 22px rgba(0, 212, 255, 0.18);
+        }
+        
+        .menu-toggle:hover {
+            transform: translateY(-1px);
+            border-color: rgba(0, 212, 255, 0.6);
+            box-shadow: 0 12px 30px rgba(0, 212, 255, 0.24), 0 0 30px rgba(51, 240, 168, 0.14);
+        }
+        
+        .menu-toggle::after {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            background: conic-gradient(from 0deg, transparent, rgba(0, 212, 255, 0.22), transparent 45%);
+            animation: spin-glow 2.6s linear infinite;
+            pointer-events: none;
+        }
+        
+        .menu-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 1px solid rgba(219, 241, 255, 0.62);
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            z-index: 1;
+            background: rgba(7, 16, 30, 0.45);
+            animation: icon-breathe 2.2s ease-in-out infinite;
+        }
+        
+        .menu-icon-dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #eaf7ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.75);
+        }
+        
+        .menu-toggle:focus-visible {
+            outline: 2px solid rgba(51, 240, 168, 0.75);
+            outline-offset: 2px;
+        }
+        
+        .menu-caret {
+            position: absolute;
+            right: 8px;
+            bottom: 7px;
+            transition: transform 0.28s ease;
+            font-size: 0.62rem;
+            color: #d4f2ff;
+            z-index: 1;
+        }
+        
+        @keyframes spin-glow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @keyframes icon-breathe {
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 rgba(0, 212, 255, 0);
+            }
+            50% {
+                transform: scale(1.06);
+                box-shadow: 0 0 12px rgba(0, 212, 255, 0.35);
+            }
+        }
+        
+        .menu-list {
+            position: absolute;
+            top: calc(100% + 0.55rem);
+            right: 0;
+            list-style: none;
+            margin: 0;
+            min-width: 230px;
+            max-width: min(92vw, 320px);
+            max-height: min(78vh, 420px);
+            overflow-y: auto;
+            padding: 0.55rem;
+            border-radius: 14px;
+            border: 1px solid rgba(136, 168, 255, 0.26);
+            background: linear-gradient(160deg, rgba(8, 18, 35, 0.95), rgba(16, 30, 56, 0.93));
+            backdrop-filter: blur(12px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(0, 212, 255, 0.08);
+            display: grid;
+            gap: 0.3rem;
+            opacity: 0;
+            transform: translateY(-7px) scale(0.98);
+            transform-origin: top right;
+            pointer-events: none;
+            transition: opacity 0.26s ease, transform 0.26s ease;
+            z-index: 30;
+        }
+        
+        .menu-list a {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            color: #b9d4ee;
+            border-radius: 10px;
+            padding: 0.55rem 0.68rem;
+            font-size: 0.9rem;
+            transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+        }
+        
+        .menu-list a::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent), var(--accent-3));
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.65);
+            flex-shrink: 0;
+        }
+        
+        .menu-list a:hover {
+            color: #f6fdff;
+            background: rgba(0, 212, 255, 0.12);
+            transform: translateX(2px);
+        }
+        
+        .menu-dropdown.open .menu-list {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        
+        .menu-dropdown.open .menu-caret {
+            transform: rotate(180deg);
+        }
+        
+        .hero {
+            padding: clamp(2.4rem, 6vw, 3.8rem) 0;
+            position: relative;
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.4rem;
+            align-items: center;
+            max-width: 720px;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 999px;
+            padding: 0.36rem 0.85rem;
+            color: var(--muted);
+            font-size: 0.82rem;
+            letter-spacing: 0.03em;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+        
+        .badge::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent), var(--accent-3));
+            box-shadow: 0 0 16px rgba(51, 240, 168, 0.8);
+        }
+        
+        h1 {
+            font-size: clamp(1.85rem, 4.7vw, 3.65rem);
+            line-height: 1.1;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.015em;
+            margin-bottom: 0.7rem;
+        }
+        
+        .type-line {
+            color: var(--muted);
+            min-height: 1.5em;
+            font-size: clamp(1rem, 2.4vw, 1.2rem);
+            margin-bottom: 1.25rem;
+        }
+        
+        .hero-copy {
+            color: var(--muted);
+            line-height: 1.75;
+            margin-bottom: 1.6rem;
+            max-width: 58ch;
+        }
+        
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        
+        .btn {
+            border: 1px solid transparent;
+            border-radius: 12px;
+            text-decoration: none;
+            padding: 0.72rem 1.1rem;
+            font-weight: 600;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #29b2ff 50%, var(--accent-3));
+            color: #051126;
+            box-shadow: 0 8px 24px rgba(0, 212, 255, 0.35);
+        }
+        
+        .btn-secondary {
+            color: #deeeff;
+            border-color: rgba(190, 220, 255, 0.28);
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+        }
+        
+        section {
+            padding: clamp(2rem, 4.8vw, 2.6rem) 0;
+        }
+        
+        .section-title {
+            display: inline-block;
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.5);
+            padding-bottom: 0.35rem;
+        }
+        
+        .about-box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1.1rem 1.15rem;
+            line-height: 1.78;
+            color: var(--muted);
+            box-shadow: var(--shadow);
+        }
+        
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.9rem;
+            margin-top: 1rem;
+        }
+        
+        .service {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 0.9rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .service h3 {
+            font-size: 1rem;
+            margin-bottom: 0.45rem;
+            color: #ddf6ff;
+        }
+        
+        .service p {
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        /* ── Skills Ticker ── */
+        
+        .skills-ticker-wrap {
+            position: relative;
+            margin-top: 1.2rem;
+            overflow: hidden;
+        }
+        /* edge fade masks */
+        
+        .skills-ticker-wrap::before,
+        .skills-ticker-wrap::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 80px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .skills-ticker-wrap::before {
+            left: 0;
+            background: linear-gradient(to right, #0b1220, transparent);
+        }
+        
+        .skills-ticker-wrap::after {
+            right: 0;
+            background: linear-gradient(to left, #0b1220, transparent);
+        }
+        
+        .skills-ticker {
+            display: flex;
+            gap: 0.85rem;
+            width: max-content;
+            animation: ticker-scroll 22s linear infinite;
+        }
+        
+        .skills-ticker-wrap:hover .skills-ticker {
+            animation-play-state: paused;
+        }
+        
+        @keyframes ticker-scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        .skill {
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 0.55rem 1.2rem;
+            background: rgba(255, 255, 255, 0.02);
+            color: #dbe9ff;
+            white-space: nowrap;
+            letter-spacing: 0.04em;
+            font-weight: 600;
+            font-size: 0.92rem;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+        }
+        
+        .skill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 14px -4px var(--accent);
+        }
+        
+        .skill::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin-right: 0.5rem;
+            opacity: 0.5;
+            vertical-align: middle;
+        }
+        /* ── Project Spotlight Slideshow ── */
+        
+        .proj-stage-wrap {
+            position: relative;
+            margin-top: 1.6rem;
+            overflow: hidden;
+            border-radius: 22px;
+        }
+        
+        .proj-stage {
+            position: relative;
+            min-height: 420px;
+            border-radius: 22px;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+        }
+        
+        .proj-slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 1.95rem 2.6rem 4.5rem;
+            opacity: 0;
+            pointer-events: none;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            transform: translateX(60px);
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+        }
+        
+        .proj-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0);
+            z-index: 2;
+        }
+        
+        .proj-slide.exit {
+            opacity: 0;
+            transform: translateX(-60px);
+            z-index: 1;
+        }
+        
+        .proj-slide-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 80% 50%, var(--slide-color, var(--accent)) 0%, transparent 65%);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .proj-number {
+            position: absolute;
+            right: 1.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: clamp(5rem, 14vw, 10rem);
+            font-weight: 900;
+            color: var(--slide-color, var(--accent));
+            opacity: 0.07;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+        
+        .proj-meta {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .proj-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--slide-color, var(--accent));
+            border: 1px solid var(--slide-color, var(--accent));
+            border-radius: 999px;
+            padding: 0.3rem 0.75rem;
+            margin-bottom: 0.85rem;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .proj-tag::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--slide-color, var(--accent));
+            box-shadow: 0 0 8px 2px var(--slide-color, var(--accent));
+            animation: pulse-dot 1.6s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.4;
+                transform: scale(0.6);
+            }
+        }
+        
+        .proj-title {
+            font-size: clamp(1.3rem, 3.2vw, 2rem);
+            font-weight: 800;
+            color: #e9f5ff;
+            line-height: 1.28;
+            letter-spacing: 0.01em;
+            margin-bottom: 0.9rem;
+        }
+        
+        .proj-desc {
+            color: var(--muted);
+            line-height: 1.75;
+            max-width: 65ch;
+            font-size: 0.96rem;
+            margin-bottom: 1.4rem;
+        }
+        
+        .proj-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: var(--slide-color, var(--accent));
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            border: 1px solid var(--slide-color, var(--accent));
+            border-radius: 10px;
+            padding: 0.52rem 1.1rem;
+            background: rgba(255, 255, 255, 0.02);
+            transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        
+        .proj-link:hover {
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 18px -4px var(--slide-color, var(--accent));
+            transform: translateY(-2px);
+        }
+        /* Progress bar */
+        
+        .proj-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: var(--slide-color, var(--accent));
+            border-radius: 0 3px 3px 0;
+            width: 0%;
+            z-index: 5;
+            box-shadow: 0 0 10px 1px var(--slide-color, var(--accent));
+            transition: background 0.4s ease;
+        }
+        
+        .proj-progress.running {
+            animation: proj-bar 5s linear forwards;
+        }
+        
+        @keyframes proj-bar {
+            from {
+                width: 0%;
+            }
+            to {
+                width: 100%;
+            }
+        }
+        /* Controls row */
+        
+        .proj-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1.1rem;
+            padding: 0 0.2rem;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+        
+        .proj-dots {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .proj-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease, width 0.3s ease;
+            padding: 0;
+        }
+        
+        .proj-dot.active {
+            width: 26px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+        
+        .proj-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .proj-arrow {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--muted);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+        }
+        
+        .proj-arrow:focus-visible,
+        .proj-dot:focus-visible,
+        .contact-btn:focus-visible,
+        .btn:focus-visible {
+            outline: 2px solid rgba(51, 240, 168, 0.72);
+            outline-offset: 2px;
+        }
+        
+        .proj-arrow:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(0, 212, 255, 0.06);
+        }
+        
+        .proj-counter {
+            font-size: 0.82rem;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+            flex: 1 1 auto;
+        }
+        
+        .proj-counter span {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        /* ── Contact Section ── */
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.4rem;
+            margin-top: 1.4rem;
+        }
+        
+        .contact-channels {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+        
+        .contact-heading {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.3rem;
+            padding-left: 0.2rem;
+        }
+        
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 0.8rem 1rem;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: var(--shadow);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            position: relative;
+            overflow: hidden;
+            min-width: 0;
+        }
+        
+        .contact-btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.04));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .contact-btn:hover::after {
+            opacity: 1;
+        }
+        
+        .contact-btn:hover {
+            transform: translateX(5px);
+            border-color: var(--cb-color, var(--accent));
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), 0 0 16px -6px var(--cb-color, var(--accent));
+        }
+        
+        .cb-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: var(--cb-color, var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            box-shadow: 0 0 14px -3px var(--cb-color, var(--accent));
+        }
+        
+        .cb-text {
+            min-width: 0;
+        }
+        
+        .cb-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--cb-color, var(--accent));
+            margin-bottom: 0.1rem;
+        }
+        
+        .cb-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e7f7ff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .cb-arrow {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        
+        .contact-btn:hover .cb-arrow {
+            color: var(--cb-color, var(--accent));
+            transform: translateX(3px);
+        }
+        /* WhatsApp CTA */
+        
+        .whatsapp-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, #25d366, #128c3e);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.35);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            letter-spacing: 0.02em;
+            margin-top: 0.3rem;
+        }
+        
+        .whatsapp-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(37, 211, 102, 0.5);
+        }
+        
+        .whatsapp-cta svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+        
+        footer {
+            padding: 2.3rem 0 2.8rem;
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* ── Positions / Roles Timeline ── */
+        
+        .positions-section {
+            padding: 2.6rem 0;
+        }
+        
+        .timeline {
+            position: relative;
+            margin-top: 2rem;
+            padding-left: 2.2rem;
+        }
+        
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent), var(--accent-3), var(--accent-2), var(--accent));
+            border-radius: 2px;
+            opacity: 0.45;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateX(-28px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .timeline-item.tl-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .timeline-node {
+            position: absolute;
+            left: -2.2rem;
+            top: 1.1rem;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            z-index: 1;
+            box-shadow: 0 0 14px 3px var(--node-color, var(--accent));
+            border: 2px solid var(--node-color, var(--accent));
+            background: #0b1220;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .timeline-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--node-color, var(--accent));
+            border-radius: var(--radius);
+            padding: 1rem 1.2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: default;
+        }
+        
+        .timeline-card:hover {
+            transform: translateX(6px);
+            box-shadow: 0 16px 44px rgba(0, 0, 0, 0.45), inset 0 0 0 1px var(--node-color, var(--accent));
+        }
+        
+        .timeline-card:hover~.timeline-node,
+        .timeline-item:hover .timeline-node {
+            transform: scale(1.35);
+            box-shadow: 0 0 22px 6px var(--node-color, var(--accent));
+        }
+        
+        .timeline-role {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #e7f7ff;
+            letter-spacing: 0.01em;
+            margin-bottom: 0.25rem;
+        }
+        
+        .timeline-org {
+            font-size: 0.88rem;
+            color: var(--node-color, var(--accent));
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+        
+        .timeline-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid var(--node-color, var(--accent));
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.02);
+            letter-spacing: 0.03em;
+        }
+        
+        @media (max-width: 1200px) {
+            .container {
+                width: min(var(--max-width), 94vw);
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .brand {
+                max-width: min(68vw, 420px);
+                font-size: 0.88rem;
+                letter-spacing: 0.06em;
+            }
+            .proj-slide {
+                padding: 1.55rem 1.55rem 4.2rem;
+            }
+            .proj-number {
+                right: 0.8rem;
+                font-size: clamp(4rem, 16vw, 7.4rem);
+            }
+            .proj-desc {
+                max-width: 100%;
+                line-height: 1.68;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav {
+                align-items: flex-start;
+            }
+            .brand {
+                max-width: 100%;
+                font-size: 0.82rem;
+                line-height: 1.3;
+            }
+            .actions {
+                width: 100%;
+            }
+            .actions .btn {
+                flex: 1 1 220px;
+                justify-content: center;
+            }
+            .skills-ticker-wrap::before,
+            .skills-ticker-wrap::after {
+                width: 42px;
+            }
+            .proj-stage {
+                min-height: 460px;
+            }
+            .proj-controls {
+                justify-content: center;
+                row-gap: 0.6rem;
+            }
+            .proj-counter {
+                order: 3;
+                width: 100%;
+                text-align: center;
+            }
+            .proj-dots {
+                order: 1;
+            }
+            .proj-arrows {
+                order: 2;
+            }
+            .timeline {
+                padding-left: 1.8rem;
+            }
+            .timeline-node {
+                left: -1.8rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .hero-copy {
+                line-height: 1.62;
+            }
+            .section-title {
+                font-size: 1.08rem;
+            }
+            .proj-stage {
+                min-height: 510px;
+            }
+            .proj-slide {
+                padding: 1.3rem 1.15rem 4rem;
+                transform: translateX(40px);
+            }
+            .proj-number {
+                display: none;
+            }
+            .proj-title {
+                font-size: clamp(1.05rem, 5.8vw, 1.38rem);
+            }
+            .proj-tag {
+                font-size: 0.64rem;
+                letter-spacing: 0.08em;
+            }
+            .proj-link {
+                width: 100%;
+                justify-content: center;
+            }
+            .contact-btn {
+                align-items: flex-start;
+                padding: 0.78rem 0.85rem;
+            }
+            .cb-value {
+                white-space: normal;
+                overflow: visible;
+                text-overflow: clip;
+                overflow-wrap: anywhere;
+            }
+        }
+        
+        @media (max-width: 420px) {
+            .container {
+                width: 95vw;
+            }
+            .menu-list {
+                max-width: 95vw;
+            }
+            .hero {
+                padding-top: 2rem;
+            }
+            .badge {
+                font-size: 0.72rem;
+            }
+            .actions .btn {
+                flex: 1 1 100%;
+                width: 100%;
+            }
+            .proj-stage {
+                min-height: 550px;
+            }
+            .proj-dot.active {
+                width: 20px;
+            }
+            .proj-arrow {
+                width: 34px;
+                height: 34px;
+            }
+            .timeline {
+                padding-left: 1.45rem;
+            }
+            .timeline-node {
+                left: -1.45rem;
+            }
+            .timeline-card {
+                padding: 0.82rem 0.9rem;
+            }
+            .contact-heading {
+                letter-spacing: 0.08em;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .brand {
+                font-size: 0.74rem;
+                letter-spacing: 0.04em;
+            }
+            h1 {
+                font-size: clamp(1.35rem, 8.8vw, 1.8rem);
+            }
+            .type-line {
+                font-size: 0.92rem;
+            }
+            .proj-stage {
+                min-height: 590px;
+            }
+            .proj-slide {
+                padding: 1.1rem 0.92rem 3.9rem;
+            }
+            .proj-desc {
+                font-size: 0.9rem;
+                line-height: 1.58;
+            }
+            .cb-icon {
+                width: 36px;
+                height: 36px;
+            }
+            .cb-label {
+                font-size: 0.66rem;
+            }
+            .cb-value {
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-height: 640px) and (orientation: landscape) {
+            .orb {
+                width: 180px;
+                height: 180px;
+            }
+            header {
+                position: sticky;
+            }
+            .hero {
+                padding: 1.35rem 0 1.5rem;
+            }
+            .badge {
+                margin-bottom: 0.55rem;
+            }
+            .type-line {
+                margin-bottom: 0.75rem;
+            }
+            .hero-copy {
+                margin-bottom: 1rem;
+            }
+            .proj-stage {
+                min-height: 370px;
+            }
+            .proj-slide {
+                padding-top: 1.05rem;
+            }
+            .menu-list {
+                max-height: 62vh;
+            }
+        }
+        
+        @media (max-height: 460px) and (orientation: landscape) {
+            .menu-list {
+                max-height: 56vh;
+            }
+            .proj-stage {
+                min-height: 330px;
+            }
+            .proj-controls {
+                margin-top: 0.65rem;
+            }
+            .timeline {
+                margin-top: 1.3rem;
+            }
+        }
+        
+        @media (hover: none) {
+            .contact-btn:hover,
+            .timeline-card:hover,
+            .btn:hover,
+            .proj-link:hover {
+                transform: none;
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        
+        @media (max-width: 940px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .services {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 540px) {
+            .nav {
+                flex-direction: row;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            .menu-dropdown {
+                width: auto;
+                margin-left: auto;
+            }
+            .menu-toggle {
+                width: 46px;
+                height: 46px;
+            }
+            .menu-list {
+                left: auto;
+                right: 0;
+                width: min(92vw, 320px);
+                min-width: 0;
+                transform-origin: top right;
+            }
+            .hero {
+                padding-top: 2.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="orb one" aria-hidden="true"></div>
+    <div class="orb two" aria-hidden="true"></div>
+    <div class="orb three" aria-hidden="true"></div>
+
+    <header>
+        <div class="container nav">
+            <a class="brand" href="#top">Takudzwanaishe Wilson Mafuriranwa</a>
+            <nav class="menu-dropdown" id="menuDropdown">
+                <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menuList" aria-label="Open navigation menu">
+                    <span class="menu-icon" aria-hidden="true">
+                        <span class="menu-icon-dot"></span>
+                        <span class="menu-icon-dot"></span>
+                        <span class="menu-icon-dot"></span>
+                    </span>
+                    <span class="menu-caret" aria-hidden="true">▾</span>
+                </button>
+                <ul class="menu-list" id="menuList" role="menu">
+                    <li><a role="menuitem" href="#positions">Current Positions</a></li>
+                    <li><a role="menuitem" href="#skills">Technical Skills</a></li>
+                    <li><a role="menuitem" href="#projects">Featured Projects</a></li>
+                    <li><a role="menuitem" href="#contact">Contact Channels</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="reveal">
+                    <div class="badge">Junior Software Developer</div>
+                    <h1>
+                        Creating Digital Experiences With Code, Motion, and Creative Media.
+                    </h1>
+                    <p class="type-line" id="typingText"></p>
+                    <p class="hero-copy">
+                        I specialise in building professional Websites as a Junior Software Developer, while also delivering Social Media Marketing, Graphic Designing, and Video Editing through my enterprise, Will Digitals.
+                    </p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="#projects">View My Projects</a>
+                        <a class="btn btn-secondary" id="hireMeBtn" href="https://mail.google.com/mail/?view=cm&fs=1&to=wilson202318@gmail.com&su=INQUIRY%20TO%20WILL%20DIGITALS" target="_blank" rel="noopener noreferrer">Hire Me</a>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <section id="positions" class="positions-section container reveal">
+            <h2 class="section-title">Current Positions</h2>
+            <div class="timeline" id="positionsTimeline">
+
+                <div class="timeline-item" style="--node-color: #00d4ff;">
+                    <div class="timeline-node">⚙️</div>
+                    <div class="timeline-card">
+                        <div class="timeline-role">IT Manager</div>
+                        <div class="timeline-org">Enactus Bindura University</div>
+                        <span class="timeline-tag">Technology &amp; Infrastructure</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="--node-color: #33f0a8;">
+                    <div class="timeline-node">🗂️</div>
+                    <div class="timeline-card">
+                        <div class="timeline-role">Project Manager</div>
+                        <div class="timeline-org">Software Development Club — Bindura University</div>
+                        <span class="timeline-tag">Leadership &amp; Development</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="--node-color: #ff8f3f;">
+                    <div class="timeline-node">🚀</div>
+                    <div class="timeline-card">
+                        <div class="timeline-role">Founder &amp; Director</div>
+                        <div class="timeline-org">Will Digitals</div>
+                        <span class="timeline-tag">Entrepreneurship &amp; Creative Media</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="--node-color: #b084ff;">
+                    <div class="timeline-node">📣</div>
+                    <div class="timeline-card">
+                        <div class="timeline-role">Social Media National Ambassador</div>
+                        <div class="timeline-org">Enactus Zimbabwe</div>
+                        <span class="timeline-tag">Brand &amp; Communications</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="skills" class="container reveal">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-ticker-wrap">
+                <div class="skills-ticker" id="skillsGrid">
+                    <!-- pills injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="container reveal">
+            <h2 class="section-title">Projects</h2>
+            <div class="proj-stage-wrap">
+                <div class="proj-stage" id="projStage">
+                    <!-- slides injected by JS -->
+                    <div class="proj-progress" id="projProgress"></div>
+                </div>
+                <div class="proj-controls">
+                    <span class="proj-counter"><span id="projCurrent">1</span> / <span id="projTotal">5</span></span>
+                    <div class="proj-dots" id="projDots"></div>
+                    <div class="proj-arrows">
+                        <button class="proj-arrow" id="projPrev" aria-label="Previous project">&#8592;</button>
+                        <button class="proj-arrow" id="projNext" aria-label="Next project">&#8594;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="container reveal">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-grid">
+
+                <!-- Left: channel buttons -->
+                <div class="contact-channels">
+                    <p class="contact-heading">Reach me on</p>
+
+                    <a class="contact-btn" style="--cb-color:#25d366;" id="whatsappLink" href="https://wa.me/263715895231" target="_blank" rel="noopener noreferrer">
+                        <div class="cb-icon">
+                            <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.528 5.849L.057 23.617a.75.75 0 00.92.92l5.9-1.473A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.705 9.705 0 01-4.95-1.354l-.355-.211-3.68.917.978-3.576-.231-.368A9.712 9.712 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+                        </div>
+                        <div class="cb-text">
+                            <div class="cb-label">WhatsApp</div>
+                            <div class="cb-value" id="whatsappNum">+263 71 589 5231</div>
+                        </div>
+                        <span class="cb-arrow">&#8599;</span>
+                    </a>
+
+                    <a class="contact-btn" style="--cb-color:#25d366;" id="phoneLinkBtn" href="tel:+263715895231">
+                        <div class="cb-icon" style="background:#25d366;">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="22" height="22"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.18 21 3 13.82 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+                        </div>
+                        <div class="cb-text">
+                            <div class="cb-label">Call</div>
+                            <div class="cb-value" id="phoneLink">+263 71 589 5231</div>
+                        </div>
+                        <span class="cb-arrow">&#8599;</span>
+                    </a>
+
+                    <a class="contact-btn" style="--cb-color:#EA4335;" id="emailLinkBtn" href="mailto:wilson202318@gmail.com">
+                        <div class="cb-icon" style="background:#fff;">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="24" height="24">
+                                <path fill="#EA4335" d="M6 10l18 13L42 10V8H6z"/>
+                                <path fill="#34A853" d="M42 40h-6V18l6-8z"/>
+                                <path fill="#FBBC05" d="M6 40h6V18L6 10z"/>
+                                <path fill="#4285F4" d="M6 40h36v2a2 2 0 01-2 2H8a2 2 0 01-2-2z"/>
+                                <path fill="#C5221F" d="M6 8l18 13L42 8H6z"/>
+                            </svg>
+                        </div>
+                        <div class="cb-text">
+                            <div class="cb-label">Email</div>
+                            <div class="cb-value" id="emailLink">wilson202318@gmail.com</div>
+                        </div>
+                        <span class="cb-arrow">&#8599;</span>
+                    </a>
+
+                    <a class="contact-btn" style="--cb-color:#e1e1e1;" id="githubLinkBtn" href="https://github.com/Wilson202318" target="_blank" rel="noopener noreferrer">
+                        <div class="cb-icon" style="background:#24292e;">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="22" height="22"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.468-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 013.003-.404c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </div>
+                        <div class="cb-text">
+                            <div class="cb-label">GitHub</div>
+                            <div class="cb-value" id="githubLink">github.com/Wilson202318</div>
+                        </div>
+                        <span class="cb-arrow">&#8599;</span>
+                    </a>
+
+
+                    <a class="contact-btn" style="--cb-color:#1877f2;" id="facebookLinkBtn" href="https://www.facebook.com/share/17Vkxwzipx/" target="_blank" rel="noopener noreferrer">
+                        <div class="cb-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="22" height="22"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.884v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+                        </div>
+                        <div class="cb-text">
+                            <div class="cb-label">Facebook &mdash; Will Digitals</div>
+                            <div class="cb-value" id="facebookLink">facebook.com/WillDigitals</div>
+                        </div>
+                        <span class="cb-arrow">&#8599;</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© <span id="year"></span> Will Digitals | Junior Software Developer Portfolio</p>
+        </div>
+    </footer>
+
+    <script>
+        const PORTFOLIO_DATA = {
+            email: "wilson202318@gmail.com",
+            phone: "+263 78 597 4025",
+            githubUrl: "https://github.com/Wilson202318",
+            githubText: "github.com/Wilson202318",
+            facebookUrl: "https://www.facebook.com/share/17Vkxwzipx/",
+            facebookText: "facebook.com/WillDigitals",
+            skills: ["HTML", "CSS", "JavaScript", "Python", "Java", "C#", "SQL", "Git & GitHub", "Video Editing", "Graphic Designing"],
+            projects: [{
+                title: "Project 1: Enactus Bindura University Website",
+                description: "I designed and deployed a responsive, high-performance platform for the 2025 Enactus World Cup runners-up to bridge the gap between local innovation and global stakeholders. Built using HTML, CSS, and JavaScript, I engineered an SEO-optimized hub that showcases sustainable projects like Volte Step, transforming the team’s digital presence into a professional tool for international partnership and investment.",
+                url: "https://enactusbindurauniversity.co.zw",
+                target: "_self"
+            }, {
+                title: "Project 2: FIBB Dinner Electronic Ticketing System",
+                description: "I developed and deployed a custom digital ticketing platform for the FIBB Hackathon Masquerade Dinner, designed to modernize the event’s entry and registration process. Built with HTML, CSS, and JavaScript, the website features an automated ticket-handling system integrated into a high-end, \"Black Tie\" themed interface. I focused on creating a frictionless user journey from landing page to ticket acquisition, ensuring a secure and mobile-responsive experience for all attendees.",
+                url: "https://wilson202318.github.io/FIBB_MASQUERADE-BLACK-TIE-DINNER/"
+            }, {
+                title: "Project 3: Agritech Mobile Garden Monitoring System",
+                description: "I developed a mobile-responsive monitoring system designed to optimize urban farming through real-time environmental data. Built with HTML, CSS, and JavaScript and integrated with Adafruit API, the platform provides users with a live dashboard to track critical garden metrics such as soil moisture and light intensity. I focused on creating an intuitive UI that translates complex sensor data into actionable insights, empowering users to automate garden maintenance and improve crop yields through a data-driven approach.",
+                url: "https://wilson202318.github.io/AgritechMobileGardenMonitoringSystem./"
+            }, {
+                title: "Project 4: Parrow Group Of School Management System",
+                description: "I engineered the official web platform for Parrow Group of Schools to digitize their institutional presence and streamline the student enrollment process. Built with HTML, CSS, and JavaScript, the site features a comprehensive resource hub for the school’s Heritage-Based Curriculum and a secure, integrated system for downloading and submitting digital application forms. I focused on creating a modern, high-performance UI that handles multi-tier information—from Early Childhood Development to Senior Support—ensuring a seamless and professional user journey for parents and stakeholders.",
+                url: "https://parrowgroupofschools.co.zw"
+            }, {
+                title: "Project 5: Popgum Boarding House Management System",
+                description: "I engineered the official management platform for Popgum Boarding House to digitize the student residency and room allocation process. Built using HTML, CSS, and JavaScript, the system features a centralized administrative dashboard that streamlines the management of student profiles and boarding logistics. I focused on creating an intuitive, responsive UI that simplifies complex data entry and provides clear visibility into occupancy and facility management, ensuring a professional and efficient experience for both staff and parents.",
+                url: "https://wilson202318.github.io/Popgum_Boarding_House/"
+            }]
+        };
+
+        function applyPortfolioData() {
+            const hireMeBtn = document.getElementById("hireMeBtn");
+
+            // Contact channel buttons
+            const phoneLinkBtn = document.getElementById("phoneLinkBtn");
+            const emailLinkBtn = document.getElementById("emailLinkBtn");
+            const githubLinkBtn = document.getElementById("githubLinkBtn");
+            const facebookLinkBtn = document.getElementById("facebookLinkBtn");
+            const whatsappLink = document.getElementById("whatsappLink");
+
+            if (phoneLinkBtn) {
+                phoneLinkBtn.href = `tel:${PORTFOLIO_DATA.phone}`;
+                document.getElementById("phoneLink").textContent = PORTFOLIO_DATA.phone;
+            }
+            if (emailLinkBtn) {
+                emailLinkBtn.href = `mailto:${PORTFOLIO_DATA.email}`;
+                document.getElementById("emailLink").textContent = PORTFOLIO_DATA.email;
+            }
+            if (githubLinkBtn) {
+                githubLinkBtn.href = PORTFOLIO_DATA.githubUrl;
+                document.getElementById("githubLink").textContent = PORTFOLIO_DATA.githubText;
+            }
+            if (facebookLinkBtn) {
+                facebookLinkBtn.href = PORTFOLIO_DATA.facebookUrl;
+                document.getElementById("facebookLink").textContent = PORTFOLIO_DATA.facebookText;
+            }
+            if (whatsappLink) {
+                const waNum = PORTFOLIO_DATA.phone.replace(/\D/g, "");
+                whatsappLink.href = `https://wa.me/${waNum}`;
+                document.getElementById("whatsappNum").textContent = PORTFOLIO_DATA.phone;
+            }
+
+            hireMeBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PORTFOLIO_DATA.email)}&su=${encodeURIComponent("INQUIRY TO WILL DIGITALS")}`;
+
+            const skillsGrid = document.getElementById("skillsGrid");
+            skillsGrid.innerHTML = "";
+            // Duplicate the list so the scroll loops seamlessly
+            const allSkills = [...PORTFOLIO_DATA.skills, ...PORTFOLIO_DATA.skills];
+            allSkills.forEach((skillName) => {
+                const skillDiv = document.createElement("div");
+                skillDiv.className = "skill";
+                skillDiv.textContent = skillName;
+                skillsGrid.appendChild(skillDiv);
+            });
+
+        }
+
+        applyPortfolioData();
+
+        // \u2500\u2500 Cinematic Project Spotlight Slideshow \u2500\u2500
+        (function() {
+            const SLIDE_COLORS = ["#00d4ff", "#33f0a8", "#ff8f3f", "#b084ff", "#ff5fa0"];
+            const SLIDE_LABELS = [
+                "Web Development",
+                "Systems & Ticketing",
+                "Agritech & Mobile",
+                "Education Management",
+                "Enterprise Software"
+            ];
+            const projects = PORTFOLIO_DATA.projects;
+            const stage = document.getElementById("projStage");
+            const dotsWrap = document.getElementById("projDots");
+            const progress = document.getElementById("projProgress");
+            const counterCur = document.getElementById("projCurrent");
+            const counterTot = document.getElementById("projTotal");
+            const btnPrev = document.getElementById("projPrev");
+            const btnNext = document.getElementById("projNext");
+            const DURATION = 5000;
+            let current = 0;
+            let timer = null;
+
+            counterTot.textContent = projects.length;
+
+            // Build slides
+            projects.forEach((p, i) => {
+                const color = SLIDE_COLORS[i % SLIDE_COLORS.length];
+                const label = SLIDE_LABELS[i] || "Project";
+                const num = String(i + 1).padStart(2, "0");
+                const target = p.target || "_blank";
+                const rel = target === "_blank" ? ' rel="noopener noreferrer"' : "";
+
+                const slide = document.createElement("div");
+                slide.className = "proj-slide" + (i === 0 ? " active" : "");
+                slide.style.setProperty("--slide-color", color);
+                slide.innerHTML = `
+                    <div class="proj-slide-bg"></div>
+                    <div class="proj-number">${num}</div>
+                    <div class="proj-meta">
+                        <div class="proj-tag">${label}</div>
+                        <div class="proj-title">${p.title}</div>
+                        <div class="proj-desc">${p.description}</div>
+                        <a class="proj-link" href="${p.url}" target="${target}"${rel}>
+                            &#8599; View Project
+                        </a>
+                    </div>`;
+                stage.insertBefore(slide, progress);
+
+                // Dot
+                const dot = document.createElement("button");
+                dot.className = "proj-dot" + (i === 0 ? " active" : "");
+                dot.setAttribute("aria-label", `Project ${i + 1}`);
+                dot.addEventListener("click", () => goTo(i));
+                dotsWrap.appendChild(dot);
+            });
+
+            const slides = stage.querySelectorAll(".proj-slide");
+            const dots = dotsWrap.querySelectorAll(".proj-dot");
+
+            function updateDotColor(color) {
+                dots.forEach((d, i) => {
+                    if (i === current) d.style.background = color;
+                    else d.style.background = "";
+                });
+            }
+
+            function startProgress(color) {
+                progress.style.setProperty("--slide-color", color);
+                progress.classList.remove("running");
+                void progress.offsetWidth; // reflow to restart animation
+                progress.classList.add("running");
+            }
+
+            function goTo(next) {
+                if (next === current) return;
+                clearTimeout(timer);
+
+                const prevSlide = slides[current];
+                prevSlide.classList.remove("active");
+                prevSlide.classList.add("exit");
+                setTimeout(() => prevSlide.classList.remove("exit"), 650);
+
+                current = (next + slides.length) % slides.length;
+                const color = SLIDE_COLORS[current % SLIDE_COLORS.length];
+
+                slides[current].classList.add("active");
+                counterCur.textContent = current + 1;
+                dots.forEach((d, i) => d.classList.toggle("active", i === current));
+                updateDotColor(color);
+                startProgress(color);
+
+                timer = setTimeout(() => goTo(current + 1), DURATION);
+            }
+
+            btnNext.addEventListener("click", () => goTo(current + 1));
+            btnPrev.addEventListener("click", () => goTo(current - 1));
+
+            // Pause on hover
+            stage.addEventListener("mouseenter", () => {
+                clearTimeout(timer);
+                progress.classList.remove("running");
+            });
+            stage.addEventListener("mouseleave", () => {
+                const color = SLIDE_COLORS[current % SLIDE_COLORS.length];
+                startProgress(color);
+                timer = setTimeout(() => goTo(current + 1), DURATION);
+            });
+
+            // Kick off
+            const initColor = SLIDE_COLORS[0];
+            updateDotColor(initColor);
+            startProgress(initColor);
+            timer = setTimeout(() => goTo(1), DURATION);
+        })();
+
+        // Simple cinematic typing effect in the hero section.
+        const typingText = document.getElementById("typingText");
+        const lines = [
+            "Junior Software Developer",
+            "Social Media Manager",
+            "Graphic Designer",
+            "Video Editor"
+        ];
+
+        let lineIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        function typeLoop() {
+            const current = lines[lineIndex];
+
+            if (!deleting) {
+                typingText.textContent = current.slice(0, charIndex + 1);
+                charIndex += 1;
+
+                if (charIndex === current.length) {
+                    deleting = true;
+                    setTimeout(typeLoop, 1200);
+                    return;
+                }
+            } else {
+                typingText.textContent = current.slice(0, charIndex - 1);
+                charIndex -= 1;
+
+                if (charIndex === 0) {
+                    deleting = false;
+                    lineIndex = (lineIndex + 1) % lines.length;
+                }
+            }
+
+            setTimeout(typeLoop, deleting ? 45 : 80);
+        }
+
+        typeLoop();
+
+        // Reveal sections with a smooth stagger as they enter the viewport.
+        const revealElements = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.16
+            }
+        );
+
+        revealElements.forEach((el, i) => {
+            el.style.transitionDelay = `${i * 0.06}s`;
+            observer.observe(el);
+        });
+
+        // Fancy dropdown menu interactions.
+        (function() {
+            const menuDropdown = document.getElementById("menuDropdown");
+            const menuToggle = document.getElementById("menuToggle");
+            const menuLinks = document.querySelectorAll("#menuList a");
+
+            if (!menuDropdown || !menuToggle) return;
+
+            const closeMenu = () => {
+                menuDropdown.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+            };
+
+            const openMenu = () => {
+                menuDropdown.classList.add("open");
+                menuToggle.setAttribute("aria-expanded", "true");
+            };
+
+            menuToggle.addEventListener("click", () => {
+                if (menuDropdown.classList.contains("open")) closeMenu();
+                else openMenu();
+            });
+
+            document.addEventListener("click", (event) => {
+                if (!menuDropdown.contains(event.target)) closeMenu();
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") closeMenu();
+            });
+
+            menuLinks.forEach((link) => {
+                link.addEventListener("click", () => closeMenu());
+            });
+        })();
+
+        // (tilt card removed)
+        // Stagger-animate timeline items as they enter the viewport.
+        const timelineItems = document.querySelectorAll(".timeline-item");
+        const tlObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("tl-visible");
+                        tlObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.2
+            }
+        );
+        timelineItems.forEach((item, i) => {
+            item.style.transitionDelay = `${i * 0.13}s`;
+            tlObserver.observe(item);
+        });
+
+        // Auto-update footer year.
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
